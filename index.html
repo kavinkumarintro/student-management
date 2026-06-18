@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon">🎓</span>
+      <span class="logo-text">EduTrack</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">📊</span> Dashboard
+      </a>
+      <a href="#" class="nav-item" data-page="students">
+        <span class="nav-icon">👥</span> Students
+      </a>
+      <a href="#" class="nav-item" data-page="add-student">
+        <span class="nav-icon">➕</span> Add Student
+      </a>
+      <a href="#" class="nav-item" data-page="grades">
+        <span class="nav-icon">📝</span> Grades
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <span>Built by Pavithra M</span>
+    </div>
+  </aside>
+
+  <!-- Overlay for mobile -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Main Content -->
+  <div class="main-wrapper">
+    <header class="topbar">
+      <button class="hamburger" id="hamburger">☰</button>
+      <h1 class="page-title" id="page-title">Dashboard</h1>
+      <div class="topbar-right">
+        <span class="date-badge" id="today-date"></span>
+      </div>
+    </header>
+
+    <main class="content" id="content">
+
+      <!-- DASHBOARD PAGE -->
+      <section class="page active" id="page-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card blue">
+            <div class="stat-icon">👥</div>
+            <div class="stat-info">
+              <h3 class="stat-number" id="total-students">0</h3>
+              <p>Total Students</p>
+            </div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-icon">📚</div>
+            <div class="stat-info">
+              <h3 class="stat-number" id="total-courses">3</h3>
+              <p>Departments</p>
+            </div>
+          </div>
+          <div class="stat-card purple">
+            <div class="stat-icon">🏅</div>
+            <div class="stat-info">
+              <h3 class="stat-number" id="avg-grade">—</h3>
+              <p>Average Grade</p>
+            </div>
+          </div>
+          <div class="stat-card orange">
+            <div class="stat-icon">🎯</div>
+            <div class="stat-info">
+              <h3 class="stat-number" id="top-student">—</h3>
+              <p>Top Scorer</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2>Recent Students</h2>
+              <a href="#" class="link-btn" data-page="students">View All →</a>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table" id="recent-table">
+                <thead>
+                  <tr><th>Name</th><th>Roll No</th><th>Department</th><th>Grade</th></tr>
+                </thead>
+                <tbody id="recent-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h2>Department Split</h2></div>
+            <div class="dept-chart" id="dept-chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDENTS PAGE -->
+      <section class="page" id="page-students">
+        <div class="card">
+          <div class="card-header">
+            <h2>All Students</h2>
+            <input type="text" id="search-input" class="search-box" placeholder="🔍 Search by name or roll no…"/>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table" id="students-table">
+              <thead>
+                <tr>
+                  <th>Roll No</th><th>Name</th><th>Department</th>
+                  <th>Email</th><th>Grade</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="students-tbody"></tbody>
+            </table>
+          </div>
+          <p class="empty-state" id="no-students" style="display:none">No students found. Add one!</p>
+        </div>
+      </section>
+
+      <!-- ADD / EDIT STUDENT PAGE -->
+      <section class="page" id="page-add-student">
+        <div class="card form-card">
+          <div class="card-header">
+            <h2 id="form-title">Add New Student</h2>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" id="f-name" placeholder="e.g. Pavithra M"/>
+            </div>
+            <div class="form-group">
+              <label>Roll Number *</label>
+              <input type="text" id="f-roll" placeholder="e.g. BCA2024001"/>
+            </div>
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" id="f-email" placeholder="student@email.com"/>
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" id="f-phone" placeholder="9XXXXXXXXX"/>
+            </div>
+            <div class="form-group">
+              <label>Department *</label>
+              <select id="f-dept">
+                <option value="">-- Select --</option>
+                <option>BCA</option>
+                <option>BSc Computer Science</option>
+                <option>BSc IT</option>
+                <option>BCom</option>
+                <option>BA English</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Year</label>
+              <select id="f-year">
+                <option>1st Year</option>
+                <option>2nd Year</option>
+                <option>3rd Year</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Grade / CGPA</label>
+              <input type="number" id="f-grade" placeholder="e.g. 8.5" min="0" max="10" step="0.1"/>
+            </div>
+            <div class="form-group">
+              <label>Address</label>
+              <input type="text" id="f-address" placeholder="City, State"/>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" id="save-btn" onclick="saveStudent()">Save Student</button>
+            <button class="btn btn-secondary" onclick="clearForm()">Clear</button>
+          </div>
+          <div class="form-message" id="form-message"></div>
+        </div>
+      </section>
+
+      <!-- GRADES PAGE -->
+      <section class="page" id="page-grades">
+        <div class="card">
+          <div class="card-header">
+            <h2>Grade Overview</h2>
+            <select id="grade-filter" class="search-box" style="max-width:200px" onchange="renderGrades()">
+              <option value="">All Departments</option>
+              <option>BCA</option>
+              <option>BSc Computer Science</option>
+              <option>BSc IT</option>
+              <option>BCom</option>
+              <option>BA English</option>
+            </select>
+          </div>
+          <div class="grade-bars" id="grade-bars"></div>
+          <div class="table-wrapper" style="margin-top:24px">
+            <table class="data-table">
+              <thead>
+                <tr><th>Name</th><th>Roll No</th><th>Department</th><th>Grade</th><th>Rank</th></tr>
+              </thead>
+              <tbody id="grade-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <h3>Delete Student?</h3>
+      <p>This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn btn-danger" id="confirm-delete">Yes, Delete</button>
+        <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
